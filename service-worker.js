@@ -1,15 +1,11 @@
 
-const CACHE = 'strategium-v8.9-1';
+const CACHE = 'strategium-v8.10-1';
 const ROOT = self.registration.scope;
 const INDEX = new URL('index.html', ROOT).href;
 const ASSETS = [INDEX, ...['manifest.webmanifest','icon-192.png','icon-512.png'].map(x => new URL(x, ROOT).href)];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(url => new Request(url,{cache:'reload'})))));
-});
-
-self.addEventListener('message', event => {
-  if (event.data?.type === 'ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(url => new Request(url,{cache:'reload'})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
