@@ -1,4 +1,4 @@
-const CACHE = 'strategium-v7.9-3';
+const CACHE = 'strategium-v8.8-1';
 
 const ASSETS = [
   './index.html',
