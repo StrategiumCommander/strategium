@@ -1,5 +1,5 @@
 
-const CACHE = 'strategium-v8.11-1';
+const CACHE = 'strategium-v8.12-1';
 const ROOT = self.registration.scope;
 const INDEX = new URL('index.html', ROOT).href;
 
